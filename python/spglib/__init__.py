@@ -23,6 +23,22 @@ from .spg import __all__ as _spg_all
 from .utils import *  # noqa: F403
 from .utils import __all__ as _utils_all
 
+# Explicit named imports to help static analysis tools (Pylance, mypy, etc.)
+# understand which symbols are available at the module level.
+# See: https://github.com/spglib/spglib/issues/617
+from .spg import (  # noqa: F401
+    SpgCell,
+    SpglibDataset,
+    SpaceGroupType,
+    get_symmetry,
+    get_symmetry_dataset,
+    get_spacegroup,
+    get_spacegroup_type,
+    get_spacegroup_type_from_symmetry,
+    get_symmetry_from_database,
+    get_hall_number_from_symmetry,
+)
+
 __all__ = [
     "__version__",
     "__version_tuple__",
